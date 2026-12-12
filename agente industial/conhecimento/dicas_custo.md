@@ -26,7 +26,7 @@ mensagem, depois de responder o que a pessoa perguntou.
   barra seguinte, mais pesada. Use sugerir_barra para ver o caso; se ela mostrar até que diâmetro
   a peça caberia na barra menor e isso estiver perto da medida pedida, pergunte se a medida é
   obrigatória. Nunca diga a medida da barra de cabeça.
-  Fonte: sobremetal e faixas de compra, Fernando (09/12/2026); bitolas, Aços Granjo.
+  Fonte: sobremetal e faixas de compra, Fernando (09/12/2026); bitolas, Aços Granjo, Elinox, Inoxplasma, Termoníquel e Alure.
 - **Lote maior dilui o setup.** O setup (preparar a máquina) acontece uma vez por lote. Com mais
   peças no mesmo pedido, o setup pesa menos em cada peça. Só comente se a pessoa perguntar sobre
   quantidade ou disser que vai pedir mais depois.

@@ -506,16 +506,17 @@ def _caso_barra(material: str, d: float, trefilada: bool) -> tuple[list[str], di
         linhas.append(f"  fora da faixa comum de compra (Ø{_n(compra[0])} a Ø{_n(compra[1])} mm): consultar o fornecedor")
         dados["fora_da_faixa_de_compra"] = True
         return linhas, dados
-    if not (trefilada and material in barras.MATERIAIS_COM_BITOLAS):
-        linhas.append("  bitola: confirmar com o fornecedor (só há tabela de aço 1020/1045 trefilado)")
+    tabela = barras.BITOLAS.get((material, trefilada))
+    if tabela is None:
+        linhas.append("  bitola: confirmar com o fornecedor (não há tabela de medidas desse material)")
         return linhas, dados
-    barra = barras.barra_trefilada(minimo)
+    barra = barras.menor_bitola(tabela, minimo)
     if barra is None:
-        linhas.append('  passa da maior bitola da tabela (10"): consultar o fornecedor')
+        linhas.append(f"  passa da maior bitola da tabela ({tabela[-1][0]}): consultar o fornecedor")
         return linhas, dados
     linhas.append(f"  menor barra comercial que serve: {barra[0]} (Ø{_n(barra[1])} mm)")
     dados["barra"] = f"{barra[0]} (Ø{_n(barra[1])} mm)"
-    abaixo = barras.bitola_abaixo(barra)
+    abaixo = barras.bitola_abaixo(tabela, barra)
     if abaixo and abaixo[1] - faixa[0] > 0:
         limite = round(abaixo[1] - faixa[0], 2)
         linhas.append(f"  na barra {abaixo[0]} (Ø{_n(abaixo[1])} mm) cabe peça até Ø{_n(limite)} mm")

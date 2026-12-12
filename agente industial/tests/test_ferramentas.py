@@ -219,6 +219,9 @@ def test_materiais_novos_tem_sobremetal():
     assert "Barra laminada" in tela and "bruto de Ø42 mm" in tela and "trefilada" not in tela
     tela = executar("sugerir_barra", {"material": "aluminio_5052", "diametro_pronto_mm": 40}, OFICINA).para_tela
     assert "bruto de Ø41,5 mm" in tela and "bruto de Ø40,5 mm" in tela
+    tela = executar("sugerir_barra", {"material": "inox_303", "diametro_pronto_mm": 45, "trefilada": False},
+                    OFICINA).para_tela   # Fernando, 11/12/2026: 303 laminado 3 mm no diâmetro
+    assert "bruto de Ø48 mm" in tela and 'menor barra comercial que serve: 1.15/16" (Ø49,21 mm)' in tela
 
 
 def test_conferir_material_fora_do_cadastro_pede_preco():
@@ -234,9 +237,26 @@ def test_barra_1045_trefilada_para_eixo_50():
 
 
 def test_trefilado_sem_tabela_de_bitolas_so_da_o_bruto():
-    r = executar("sugerir_barra", {"material": "inox_304", "diametro_pronto_mm": 30, "trefilada": True}, OFICINA)
+    r = executar("sugerir_barra", {"material": "aluminio_6061", "diametro_pronto_mm": 30, "trefilada": True}, OFICINA)
     assert "0,5 a 1 mm" in r.para_tela and "Ø30,5 a Ø31 mm" in r.para_tela
-    assert "menor barra comercial" not in r.para_tela            # a tabela é só de aço 1020/1045
+    assert "menor barra comercial" not in r.para_tela            # não há lista de alumínio trefilado
+
+
+def test_inox_e_aluminio_tem_bitolas():
+    # Elinox (inox polido) e Termoníquel (alumínio 6351 extrudado), lidas em 10/12/2026.
+    inox = executar("sugerir_barra", {"material": "inox_304", "diametro_pronto_mm": 30, "trefilada": True},
+                    OFICINA).para_tela
+    assert 'menor barra comercial que serve: 1.1/4" (Ø31,75 mm)' in inox
+    assert 'na barra 1.3/16" (Ø30,16 mm) cabe peça até Ø29,66 mm' in inox
+    al = executar("sugerir_barra", {"material": "aluminio_6351", "diametro_pronto_mm": 40, "trefilada": False},
+                  OFICINA).para_tela
+    assert 'menor barra comercial que serve: 2" (Ø50,8 mm)' in al   # a lista pula de 1.1/2" para 2"
+    grande = executar("sugerir_barra", {"material": "inox_420", "diametro_pronto_mm": 600, "trefilada": True},
+                      OFICINA).para_tela
+    assert 'passa da maior bitola da tabela (20")' in grande
+    laminada = executar("sugerir_barra", {"material": "inox_304", "diametro_pronto_mm": 40, "trefilada": False},
+                        OFICINA).para_tela
+    assert 'menor barra comercial que serve: 1.11/16" (Ø42,86 mm)' in laminada   # 40 + 2 a 3 mm
 
 
 def test_barra_laminada_so_da_o_bruto():

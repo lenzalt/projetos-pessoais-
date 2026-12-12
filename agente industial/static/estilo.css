@@ -222,9 +222,13 @@ button { cursor: pointer; }
 .lateral-vazia, .lateral-nota { margin: 8px 10px 0; font-size: 0.8rem; line-height: 1.45; color: var(--suave); }
 .lateral-vazia { flex: 1; }
 @media (min-width: 960px) {
-  body { padding-left: 280px; }
-  .lateral { width: 280px; transform: none; visibility: visible; transition: none; }
-  .fechar-lateral, .botao-conversas, .fundo-lateral { display: none; }
+  body { padding-left: 280px; transition: padding-left 0.6s var(--entrada); }
+  .lateral { width: 280px; transform: none; visibility: visible; transition: transform 0.6s var(--entrada), visibility 0s; }
+  .botao-conversas, .fundo-lateral { display: none; }
+  /* no computador o × recolhe a lista e o ☰ do topo traz de volta */
+  .lateral-recolhida body { padding-left: 0; }
+  .lateral-recolhida .lateral { transform: translateX(-100%); visibility: hidden; transition: transform 0.6s var(--entrada), visibility 0s 0.6s; }
+  .lateral-recolhida .botao-conversas { display: inline-flex; }
 }
 
 /* ---- Palco: na tela vazia tudo fica no meio; com a conversa a caixa desce ---- */

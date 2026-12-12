@@ -715,8 +715,16 @@ function abrirLateral(abrir) {
   if (abrir) (lateral.querySelector("[aria-current]") || lateral.querySelector("button")).focus();
   else if (estava && lateral.contains(document.activeElement)) botaoConversas.focus();
 }
-botaoConversas.addEventListener("click", () => abrirLateral(true));
-document.getElementById("fechar-lateral").addEventListener("click", () => abrirLateral(false));
+// No computador a lista fica aberta ao lado; o × a recolhe e o botão do topo a traz de volta
+const telaLarga = matchMedia("(min-width: 960px)");
+function recolherLateral(recolher) {
+  document.documentElement.classList.toggle("lateral-recolhida", recolher);
+  botaoConversas.setAttribute("aria-expanded", String(!recolher));
+  (recolher ? botaoConversas : botaoNova).focus();
+}
+botaoConversas.addEventListener("click", () => telaLarga.matches ? recolherLateral(false) : abrirLateral(true));
+document.getElementById("fechar-lateral").addEventListener("click",
+  () => telaLarga.matches ? recolherLateral(true) : abrirLateral(false));
 document.getElementById("fundo-lateral").addEventListener("click", () => abrirLateral(false));
 document.addEventListener("keydown", (evento) => {
   if (evento.key === "Escape" && document.documentElement.classList.contains("lateral-aberta")) abrirLateral(false);
